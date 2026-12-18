@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NewsPulse</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>NewsPulse</h1>
+        <span id="ai-badge" class="ai-badge hidden">AI</span>
+      </div>
+      <div class="header-actions">
+        <button
+          id="settings-btn"
+          class="icon-btn"
+          title="AI Settings"
+          aria-label="Settings"
+        >
+          ⚙
+        </button>
+        <button
+          id="refresh-btn"
+          class="icon-btn"
+          title="Force refresh feeds"
+          aria-label="Refresh"
+        >
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <section id="settings-panel" class="settings-panel hidden">
+      <label for="api-key-input"
+        >Gemini API Key (<code>gemini-3.5-flash-lite</code>)</label
+      >
+      <div class="settings-row">
+        <input
+          id="api-key-input"
+          type="password"
+          placeholder="Paste AIza... key"
+          autocomplete="off"
+        />
+        <button id="save-key-btn" class="primary-btn small">Save</button>
+      </div>
+      <div class="settings-meta">
+        <label class="toggle-label">
+          <input type="checkbox" id="ai-enabled-toggle" checked />
+          Enable AI briefings &amp; deduplication
+        </label>
+      </div>
+    </section>
+
+    <nav class="tabs" id="theme-tabs">
+      <button class="tab active" data-theme="ai">AI News</button>
+      <button class="tab" data-theme="tech">Technology</button>
+      <button class="tab" data-theme="business">Business</button>
+      <button class="tab" data-theme="finance">Finance</button>
+    </nav>
+
+    <div id="permission-banner" class="permission-banner hidden">
+      <p>
+        Feed and API permissions are required to fetch headlines and generate AI
+        briefings.
+      </p>
+      <button id="grant-perm-btn" class="primary-btn">Grant Feed Access</button>
+    </div>
+
+    <main id="feed-container" class="feed-container">
+      <!-- Streaming briefings / news cards injected here -->
+    </main>
+
+    <footer class="footer">
+      <span id="status-text">Ready</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

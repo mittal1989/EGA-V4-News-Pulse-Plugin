@@ -1,0 +1,12 @@
+# Secrets & environment files
+.env
+*.env
+
+# Local build/packaging artifacts
+*.zip
+*.xpi
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

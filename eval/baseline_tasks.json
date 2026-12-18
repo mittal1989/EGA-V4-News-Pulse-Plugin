@@ -1,0 +1,298 @@
+[
+  {
+    "id": "ai_normal_01",
+    "theme": "ai",
+    "description": "Normal AI day with 5 distinct stories",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "MIT Tech Review",
+        "title": "New benchmark exposes reasoning gaps in frontier open-weight models",
+        "snippet": "Researchers tested twelve open-weight models on multi-step scientific workflows and found significant drops when prompts require external tool verification."
+      },
+      {
+        "id": "s1_i0",
+        "source": "VentureBeat",
+        "title": "Databricks launches low-latency model routing for enterprise agents",
+        "snippet": "The new routing layer automatically sends simple classification tasks to smaller models while reserving larger models for complex reasoning."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Ars Technica",
+        "title": "EU AI Office releases draft transparency rules for general-purpose AI",
+        "snippet": "Regulators outlined documentation templates covering training data summaries, copyright compliance, and red-teaming disclosures."
+      },
+      {
+        "id": "s3_i0",
+        "source": "ZDNet AI",
+        "title": "Mozilla expands local browser AI with quantized summarization",
+        "snippet": "Firefox nightly builds now test an on-device summarization pipeline designed to run offline on laptops with 8GB of RAM."
+      },
+      {
+        "id": "s4_i0",
+        "source": "AI News",
+        "title": "Anthropic expands safety evaluation program for autonomous coding tools",
+        "snippet": "The program partners with external security labs to test how coding agents handle ambiguous permissions and sandbox escapes."
+      }
+    ]
+  },
+  {
+    "id": "ai_dup_01",
+    "theme": "ai",
+    "description": "Forced semantic duplicate: 3 outlets covering the exact same model release",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "MIT Tech Review",
+        "title": "OpenAI unveils GPT-5.2 with native long-horizon planning",
+        "snippet": "OpenAI released GPT-5.2 today, claiming major gains in multi-hour autonomous research tasks and reduced hallucination rates."
+      },
+      {
+        "id": "s1_i0",
+        "source": "VentureBeat",
+        "title": "OpenAI launches GPT-5.2 aimed at enterprise autonomous workflows",
+        "snippet": "The newly announced GPT-5.2 model targets enterprise teams needing reliable multi-step planning and tool calling."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Ars Technica",
+        "title": "Hands-on with GPT-5.2: OpenAI's new planning-focused flagship",
+        "snippet": "We tested OpenAI's latest GPT-5.2 release on coding and research benchmarks to see if long-horizon planning lives up to the hype."
+      },
+      {
+        "id": "s3_i0",
+        "source": "ZDNet AI",
+        "title": "AMD ships new MI400 accelerators to cloud providers",
+        "snippet": "AMD began volume shipments of its MI400 AI accelerator chips, targeting inference workloads with expanded HBM4 memory."
+      },
+      {
+        "id": "s4_i0",
+        "source": "AI News",
+        "title": "UK hospitals pilot ambient AI scribes to cut clinician paperwork",
+        "snippet": "Twelve NHS trusts started a six-month trial of AI transcription tools to draft patient notes automatically after consultations."
+      }
+    ]
+  },
+  {
+    "id": "tech_normal_01",
+    "theme": "tech",
+    "description": "Normal Technology day across 5 outlets",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "The Verge",
+        "title": "Apple's next iOS update adds encrypted RCS messaging with Android",
+        "snippet": "End-to-end encryption for cross-platform RCS chats is rolling out in developer beta following GSMA Universal Profile 3.0 adoption."
+      },
+      {
+        "id": "s1_i0",
+        "source": "TechCrunch",
+        "title": "Cloudflare introduces zero-config bot pricing for independent publishers",
+        "snippet": "Smaller websites can now opt into a pay-per-crawl marketplace that blocks or bills AI scrapers automatically."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Wired",
+        "title": "Solid-state battery startup hits 900-cycle milestone in automotive tests",
+        "snippet": "Independent lab testing confirmed the prototype cells retained 88 percent capacity after 900 fast-charging cycles."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Engadget",
+        "title": "Framework announces modular OLED display upgrade for Laptop 16",
+        "snippet": "Existing owners can swap in the new 165Hz OLED panel using a single Torx screwdriver without replacing the chassis."
+      },
+      {
+        "id": "s4_i0",
+        "source": "CNET",
+        "title": "Wi-Fi 8 spec enters final review focusing on reliability over raw speed",
+        "snippet": "The upcoming standard prioritizes lower latency and steadier connections in congested apartment buildings and offices."
+      }
+    ]
+  },
+  {
+    "id": "tech_dup_01",
+    "theme": "tech",
+    "description": "Forced semantic duplicate: 3 outlets covering the same outage",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "The Verge",
+        "title": "Major AWS us-east-1 outage disrupts banking and streaming apps",
+        "snippet": "A DNS configuration error in Amazon Web Services' Northern Virginia region knocked dozens of major apps offline for two hours."
+      },
+      {
+        "id": "s1_i0",
+        "source": "TechCrunch",
+        "title": "AWS confirms Northern Virginia disruption is resolved after two-hour spike",
+        "snippet": "Amazon says services are recovering after a widespread DNS issue in us-east-1 impacted enterprise and consumer platforms."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Wired",
+        "title": "Why today's AWS outage broke half the internet again",
+        "snippet": "The brief failure in us-east-1 highlights how much global infrastructure still hinges on a single cloud region."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Engadget",
+        "title": "Valve expands SteamOS support to more third-party handhelds",
+        "snippet": "A new beta update adds official driver support and TDP controls for two upcoming AMD-powered portable PCs."
+      },
+      {
+        "id": "s4_i0",
+        "source": "CNET",
+        "title": "Samsung unveils thinner foldable hinge tested to 500,000 folds",
+        "snippet": "The redesigned waterdrop hinge reduces crease depth while cutting overall folded thickness by nearly a millimeter."
+      }
+    ]
+  },
+  {
+    "id": "business_normal_01",
+    "theme": "business",
+    "description": "Normal Business day with clean snippets",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "BBC Business",
+        "title": "Global shipping rates ease as Red Sea capacity stabilizes",
+        "snippet": "Container freight indexes fell 11 percent this month after carriers added new vessels and rerouting schedules normalized."
+      },
+      {
+        "id": "s1_i0",
+        "source": "The Guardian",
+        "title": "European automakers seek joint battery recycling plants",
+        "snippet": "Three major manufacturers signed a memorandum to build shared recycling hubs aimed at lowering lithium recovery costs."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Harvard Business Review",
+        "title": "Why middle managers are adopting internal AI copilots fastest",
+        "snippet": "A survey of 1,200 firms found team leads save an average of 4 hours weekly on status synthesis and budget variance notes."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Forbes Business",
+        "title": "Retailers shorten holiday return windows to curb logistics costs",
+        "snippet": "Several large apparel chains shifted from 60-day to 30-day return policies and added modest fees for mail-in returns."
+      },
+      {
+        "id": "s4_i0",
+        "source": "Fortune",
+        "title": "Remote-first SaaS firms report higher retention in engineering teams",
+        "snippet": "Benchmarks across mid-market software companies showed 19 percent lower attrition compared with strict five-day office mandates."
+      }
+    ]
+  },
+  {
+    "id": "business_short_01",
+    "theme": "business",
+    "description": "Short/sparse snippets edge case",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "BBC Business",
+        "title": "UK manufacturing output rises unexpectedly in November",
+        "snippet": "Output grew 0.6%."
+      },
+      {
+        "id": "s1_i0",
+        "source": "The Guardian",
+        "title": "Boeing delivers 48 commercial jets last month",
+        "snippet": ""
+      },
+      {
+        "id": "s2_i0",
+        "source": "Harvard Business Review",
+        "title": "Rethinking annual performance reviews",
+        "snippet": "Quarterly check-ins outperform."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Forbes Business",
+        "title": "Major logistics merger cleared by EU regulators",
+        "snippet": "Deal approved with remedies."
+      },
+      {
+        "id": "s4_i0",
+        "source": "Fortune",
+        "title": "Airlines add direct transatlantic routes for summer 2027",
+        "snippet": ""
+      }
+    ]
+  },
+  {
+    "id": "finance_normal_01",
+    "theme": "finance",
+    "description": "Normal Finance day with 5 distinct stories",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "CNBC Finance",
+        "title": "ECB holds deposit rate steady citing sticky services inflation",
+        "snippet": "The European Central Bank kept rates unchanged and signaled that future cuts depend on wage growth moderating in early 2027."
+      },
+      {
+        "id": "s1_i0",
+        "source": "MarketWatch",
+        "title": "10-year Treasury yield dips as core CPI cools slightly",
+        "snippet": "Bond prices rallied after monthly core inflation came in 0.1 percentage point below consensus forecasts."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Financial Times",
+        "title": "Sovereign wealth funds boost allocations to European power grids",
+        "snippet": "Long-term institutional investors committed $14 billion to grid modernization projects tied to renewable integration."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Investing.com",
+        "title": "Gold retreats modestly from record highs on stronger dollar",
+        "snippet": "Spot gold slipped 0.8 percent as currency traders rotated back into USD ahead of year-end rebalancing."
+      },
+      {
+        "id": "s4_i0",
+        "source": "BBC Markets",
+        "title": "FTSE 100 edges higher led by energy and banking shares",
+        "snippet": "London equities gained 0.5 percent in quiet December trading following upbeat quarterly guidance from two major lenders."
+      }
+    ]
+  },
+  {
+    "id": "finance_dup_01",
+    "theme": "finance",
+    "description": "Forced semantic duplicate: 3 outlets covering the same Fed rate decision",
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "CNBC Finance",
+        "title": "Federal Reserve cuts benchmark rate by 25 basis points",
+        "snippet": "The Fed lowered its federal funds target range by a quarter point while projecting fewer cuts in 2027."
+      },
+      {
+        "id": "s1_i0",
+        "source": "MarketWatch",
+        "title": "Fed trims rates a quarter point, signals slower pace ahead",
+        "snippet": "Central bank policymakers voted to cut by 25 bps and updated their dot plot to reflect cautious easing next year."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Financial Times",
+        "title": "US stocks wobble after Fed delivers hawkish 25bp cut",
+        "snippet": "Equities trimmed early gains after Chair Powell emphasized inflation risks following the quarter-point rate reduction."
+      },
+      {
+        "id": "s3_i0",
+        "source": "Investing.com",
+        "title": "Japan's yen strengthens after Bank of Japan hints at policy shift",
+        "snippet": "USD/JPY dropped sharply following comments from BoJ officials about wage momentum heading into spring negotiations."
+      },
+      {
+        "id": "s4_i0",
+        "source": "BBC Markets",
+        "title": "European IPO pipeline shows signs of recovery for Q1 2027",
+        "snippet": "Several industrial and fintech firms appointed banks for potential Amsterdam and London listings early next year."
+      }
+    ]
+  }
+]

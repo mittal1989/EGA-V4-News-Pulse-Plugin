@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "NewsPulse Local",
+  "version": "1.2.0",
+  "description": "Minimalist top-3 news aggregator with Gemini AI executive briefings and semantic deduplication.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "newspulse-local@personal.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.technologyreview.com/*",
+    "https://feeds.feedburner.com/*",
+    "https://arstechnica.com/*",
+    "https://www.zdnet.com/*",
+    "https://www.artificialintelligence-news.com/*",
+    "https://www.theverge.com/*",
+    "https://techcrunch.com/*",
+    "https://www.wired.com/*",
+    "https://engadget.com/*",
+    "https://www.cnet.com/*",
+    "https://feeds.bbci.co.uk/*",
+    "https://www.theguardian.com/*",
+    "https://feeds.harvardbusiness.org/*",
+    "https://www.forbes.com/*",
+    "https://fortune.com/*",
+    "https://www.cnbc.com/*",
+    "https://feeds.marketwatch.com/*",
+    "https://www.ft.com/*",
+    "https://www.investing.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NewsPulse"
+  }
+}
