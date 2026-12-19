@@ -22,6 +22,15 @@ A minimalist, zero-backend **Firefox extension** (Manifest V3) that delivers the
 
 ---
 
+### Latest Benchmark Results
+
+| Model                   | Tasks | Success Rate | Valid-JSON Rate | Avg Latency (TTFT / Total) | Total Cost | Est. / 1K Calls |
+| :---------------------- | :---: | :----------: | :-------------: | :------------------------: | :--------: | :-------------: |
+| `gemini-3.5-flash-lite` |   8   |    100.0%    |     100.0%      |      516 ms / 979 ms       | $0.005661  |     $0.708      |
+| `gemini-4-hydrogen`     |   8   |    100.0%    |     100.0%      |     3710 ms / 4259 ms      | $0.021084  |     $2.635      |
+
+> **Takeaway:** Both models hit 100% success and valid JSON across all 8 baseline tasks (including duplicate-story and sparse-snippet edge cases). **`gemini-3.5-flash-lite`** is the default in NewsPulse because it starts streaming **~7× faster** (516 ms vs. 3,710 ms TTFT), finishes **~4.3× faster**, and costs **~3.7× less** per 1,000 calls.
+
 ## Project Structure
 
 ```text
