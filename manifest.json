@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "NewsPulse Local",
-  "version": "1.2.0",
-  "description": "Minimalist top-3 news aggregator with Gemini AI executive briefings and semantic deduplication.",
+  "version": "1.4.0",
+  "description": "Minimalist top-3 news aggregator with Gemini AI executive briefings, semantic deduplication, and multi-step agent tools.",
   "browser_specific_settings": {
     "gecko": {
       "id": "newspulse-local@personal.dev",
@@ -15,8 +15,12 @@
   "permissions": ["storage"],
   "host_permissions": [
     "https://generativelanguage.googleapis.com/*",
+    "https://hn.algolia.com/*",
+    "https://finnhub.io/*",
+    "https://news.google.com/*",
     "https://www.technologyreview.com/*",
     "https://feeds.feedburner.com/*",
+    "https://venturebeat.com/*",
     "https://arstechnica.com/*",
     "https://www.zdnet.com/*",
     "https://www.artificialintelligence-news.com/*",
@@ -26,15 +30,19 @@
     "https://engadget.com/*",
     "https://www.cnet.com/*",
     "https://feeds.bbci.co.uk/*",
+    "https://www.bbc.com/*",
     "https://www.theguardian.com/*",
     "https://feeds.harvardbusiness.org/*",
+    "https://hbr.org/*",
     "https://www.forbes.com/*",
     "https://fortune.com/*",
     "https://www.cnbc.com/*",
     "https://feeds.marketwatch.com/*",
+    "https://www.marketwatch.com/*",
     "https://www.ft.com/*",
     "https://www.investing.com/*"
   ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "NewsPulse"

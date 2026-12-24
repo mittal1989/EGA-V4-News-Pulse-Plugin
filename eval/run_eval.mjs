@@ -5,12 +5,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const API_KEY = process.env.GEMINI_API_KEY;
 
-if (!API_KEY) {
-  console.error("Missing GEMINI_API_KEY environment variable.");
-  console.error('Run: GEMINI_API_KEY="your-key" node eval/run_eval.mjs');
-  process.exit(1);
-}
-
 // December 2026 standard paid-tier rates (USD per 1M tokens)
 const MODELS = [
   { name: "gemini-3.5-flash-lite", priceIn: 0.3, priceOut: 2.5 },
@@ -36,11 +30,7 @@ const RESPONSE_SCHEMA = {
   required: ["articles"],
 };
 
-const tasks = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "baseline_tasks.json"), "utf8"),
-);
-
-function buildPrompt(candidates, targetCount) {
+export function buildPrompt(candidates, targetCount) {
   const compactList = candidates.map((c) => ({
     id: c.id,
     source: c.source,
@@ -63,25 +53,37 @@ Candidates:
 ${JSON.stringify(compactList, null, 2)}`;
 }
 
-function validateResponse(rawJson, candidateMap, targetCount) {
+export function validateResponse(
+  rawJson,
+  candidateMap,
+  targetCount,
+  forbiddenDuplicateGroups = [],
+) {
   let parsed;
   try {
     parsed = JSON.parse(rawJson);
   } catch (err) {
     return {
       validJson: false,
+      dedupPassed: false,
       success: false,
       error: `Invalid JSON: ${err.message}`,
     };
   }
 
   if (!parsed || !Array.isArray(parsed.articles)) {
-    return { validJson: true, success: false, error: "Missing articles array" };
+    return {
+      validJson: true,
+      dedupPassed: false,
+      success: false,
+      error: "Missing articles array",
+    };
   }
 
   if (parsed.articles.length !== targetCount) {
     return {
       validJson: true,
+      dedupPassed: false,
       success: false,
       error: `Expected ${targetCount} articles, got ${parsed.articles.length}`,
     };
@@ -95,6 +97,7 @@ function validateResponse(rawJson, candidateMap, targetCount) {
     if (!item || typeof item.id !== "string" || !candidateMap.has(item.id)) {
       return {
         validJson: true,
+        dedupPassed: false,
         success: false,
         error: `Invalid/unknown id at index ${i}`,
       };
@@ -102,6 +105,7 @@ function validateResponse(rawJson, candidateMap, targetCount) {
     if (seenIds.has(item.id)) {
       return {
         validJson: true,
+        dedupPassed: false,
         success: false,
         error: `Duplicate id ${item.id}`,
       };
@@ -110,6 +114,7 @@ function validateResponse(rawJson, candidateMap, targetCount) {
     if (seenSources.has(candidate.source)) {
       return {
         validJson: true,
+        dedupPassed: false,
         success: false,
         error: `Duplicate source ${candidate.source}`,
       };
@@ -117,6 +122,7 @@ function validateResponse(rawJson, candidateMap, targetCount) {
     if (typeof item.briefing !== "string" || item.briefing.trim().length < 15) {
       return {
         validJson: true,
+        dedupPassed: false,
         success: false,
         error: `Briefing too short at index ${i}`,
       };
@@ -125,13 +131,23 @@ function validateResponse(rawJson, candidateMap, targetCount) {
     seenSources.add(candidate.source);
   }
 
-  return { validJson: true, success: true, error: null };
+  for (const group of forbiddenDuplicateGroups) {
+    const pickedFromGroup = group.filter((id) => seenIds.has(id));
+    if (pickedFromGroup.length > 1) {
+      return {
+        validJson: true,
+        dedupPassed: false,
+        success: false,
+        error: `Semantic deduplication failed: picked multiple items from same event cluster [${pickedFromGroup.join(", ")}]`,
+      };
+    }
+  }
+
+  return { validJson: true, dedupPassed: true, success: true, error: null };
 }
 
 async function runSingleCall(modelName, prompt) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:streamGenerateContent?alt=sse&key=${encodeURIComponent(
-    API_KEY,
-  )}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:streamGenerateContent?alt=sse`;
 
   const start = performance.now();
   let ttftMs = null;
@@ -141,7 +157,10 @@ async function runSingleCall(modelName, prompt) {
 
   const response = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": API_KEY,
+    },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
@@ -210,9 +229,11 @@ function calcCost(promptTokens, outputTokens, priceIn, priceOut) {
   );
 }
 
-async function evaluateModel(model) {
+async function evaluateModel(model, tasks) {
   let successCount = 0;
   let validJsonCount = 0;
+  let dedupTasks = 0;
+  let dedupPassCount = 0;
   let totalTtft = 0;
   let totalLatency = 0;
   let totalCost = 0;
@@ -226,10 +247,17 @@ async function evaluateModel(model) {
       new Set(task.candidates.map((c) => c.source)).size,
     );
     const prompt = buildPrompt(task.candidates, targetCount);
+    const dupGroups = task.forbidden_duplicate_groups || [];
+    if (dupGroups.length > 0) dedupTasks++;
 
     try {
       const res = await runSingleCall(model.name, prompt);
-      const check = validateResponse(res.raw, candidateMap, targetCount);
+      const check = validateResponse(
+        res.raw,
+        candidateMap,
+        targetCount,
+        dupGroups,
+      );
       const cost = calcCost(
         res.promptTokens,
         res.outputTokens,
@@ -242,6 +270,7 @@ async function evaluateModel(model) {
       totalCost += cost;
 
       if (check.validJson) validJsonCount++;
+      if (dupGroups.length > 0 && check.dedupPassed) dedupPassCount++;
       if (check.success) {
         successCount++;
       } else {
@@ -262,6 +291,10 @@ async function evaluateModel(model) {
     model: model.name,
     tasks: tasks.length,
     successRate: `${((successCount / tasks.length) * 100).toFixed(1)}%`,
+    dedupRate:
+      dedupTasks > 0
+        ? `${((dedupPassCount / dedupTasks) * 100).toFixed(1)}%`
+        : "N/A",
     validJsonRate: `${((validJsonCount / tasks.length) * 100).toFixed(1)}%`,
     avgLatency: `${avgTtft} ms / ${avgTotal} ms`,
     totalCost: `$${totalCost.toFixed(6)}`,
@@ -270,32 +303,49 @@ async function evaluateModel(model) {
   };
 }
 
-console.log(
-  `Running ${tasks.length} baseline tasks across ${MODELS.length} models...\n`,
-);
-const results = [];
+const isCli =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
-for (const model of MODELS) {
-  console.log(`-> Evaluating ${model.name}...`);
-  results.push(await evaluateModel(model));
-}
+if (isCli) {
+  if (!API_KEY) {
+    console.error("Missing GEMINI_API_KEY environment variable.");
+    console.error('Run: GEMINI_API_KEY="your-key" node eval/run_eval.mjs');
+    process.exit(1);
+  }
 
-console.log("\n=== Benchmark Summary ===");
-console.table(
-  results.map((r) => ({
-    Model: r.model,
-    Tasks: r.tasks,
-    "Success Rate": r.successRate,
-    "Valid-JSON Rate": r.validJsonRate,
-    "Avg Latency (TTFT / Total)": r.avgLatency,
-    "Total Cost": r.totalCost,
-    "Est. / 1K Calls": r.estPer1k,
-  })),
-);
+  const tasks = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "baseline_tasks.json"), "utf8"),
+  );
 
-for (const r of results) {
-  if (r.failures.length > 0) {
-    console.log(`\nFailures for ${r.model}:`);
-    r.failures.forEach((f) => console.log(`  - ${f}`));
+  console.log(
+    `Running ${tasks.length} baseline tasks across ${MODELS.length} models...\n`,
+  );
+  const results = [];
+
+  for (const model of MODELS) {
+    console.log(`-> Evaluating ${model.name}...`);
+    results.push(await evaluateModel(model, tasks));
+  }
+
+  console.log("\n=== Benchmark Summary ===");
+  console.table(
+    results.map((r) => ({
+      Model: r.model,
+      Tasks: r.tasks,
+      "Success Rate": r.successRate,
+      "Dedup Rate": r.dedupRate,
+      "Valid-JSON Rate": r.validJsonRate,
+      "Avg Latency (TTFT / Total)": r.avgLatency,
+      "Total Cost": r.totalCost,
+      "Est. / 1K Calls": r.estPer1k,
+    })),
+  );
+
+  for (const r of results) {
+    if (r.failures.length > 0) {
+      console.log(`\nFailures for ${r.model}:`);
+      r.failures.forEach((f) => console.log(`  - ${f}`));
+    }
   }
 }

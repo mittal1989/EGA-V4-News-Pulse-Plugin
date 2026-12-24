@@ -15,15 +15,43 @@
       </div>
       <div class="header-actions">
         <button
-          id="settings-btn"
+          id="listen-btn"
+          type="button"
           class="icon-btn"
-          title="AI Settings"
+          title="Listen to briefings"
+          aria-label="Listen"
+        >
+          ▶
+        </button>
+        <button
+          id="agent-btn"
+          type="button"
+          class="agent-btn"
+          title="Run multi-step AI agent with tools"
+        >
+          ✦ Agent
+        </button>
+        <button
+          id="queue-btn"
+          type="button"
+          class="icon-btn queue-btn"
+          title="Saved reading queue"
+          aria-label="Saved reading queue"
+        >
+          ★<span id="queue-count" class="queue-count hidden">0</span>
+        </button>
+        <button
+          id="settings-btn"
+          type="button"
+          class="icon-btn"
+          title="API Settings"
           aria-label="Settings"
         >
           ⚙
         </button>
         <button
           id="refresh-btn"
+          type="button"
           class="icon-btn"
           title="Force refresh feeds"
           aria-label="Refresh"
@@ -44,8 +72,23 @@
           placeholder="Paste AIza... key"
           autocomplete="off"
         />
-        <button id="save-key-btn" class="primary-btn small">Save</button>
       </div>
+
+      <label for="finnhub-key-input" class="settings-label-spaced"
+        >Finnhub API Key (optional, for stock prices)</label
+      >
+      <div class="settings-row">
+        <input
+          id="finnhub-key-input"
+          type="password"
+          placeholder="Paste Finnhub key"
+          autocomplete="off"
+        />
+        <button id="save-key-btn" type="button" class="primary-btn small">
+          Save
+        </button>
+      </div>
+
       <div class="settings-meta">
         <label class="toggle-label">
           <input type="checkbox" id="ai-enabled-toggle" checked />
@@ -54,29 +97,99 @@
       </div>
     </section>
 
+    <section
+      id="queue-panel"
+      class="queue-panel hidden"
+      aria-label="Saved Reading Queue"
+    >
+      <div class="queue-header">
+        <span class="queue-title">Saved Reading Queue</span>
+        <button id="clear-queue-btn" type="button" class="link-btn hidden">
+          Clear all
+        </button>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
+    </section>
+
     <nav class="tabs" id="theme-tabs">
-      <button class="tab active" data-theme="ai">AI News</button>
-      <button class="tab" data-theme="tech">Technology</button>
-      <button class="tab" data-theme="business">Business</button>
-      <button class="tab" data-theme="finance">Finance</button>
+      <button type="button" class="tab active" data-theme="ai">AI News</button>
+      <button type="button" class="tab" data-theme="tech">Technology</button>
+      <button type="button" class="tab" data-theme="business">Business</button>
+      <button type="button" class="tab" data-theme="finance">Finance</button>
+      <button
+        id="add-topic-btn"
+        type="button"
+        class="tab tab-add"
+        title="Add custom topic & RSS feed"
+        aria-label="Add custom topic"
+      >
+        +
+      </button>
     </nav>
+
+    <section id="custom-topic-drawer" class="custom-topic-drawer hidden">
+      <div class="drawer-row">
+        <input
+          id="custom-topic-name"
+          type="text"
+          placeholder="Topic or keywords (e.g. Biotech, Robotics)"
+          autocomplete="off"
+        />
+        <details id="custom-topic-advanced" class="drawer-advanced">
+          <summary>Advanced: custom RSS URL (optional)</summary>
+          <input
+            id="custom-topic-url"
+            type="url"
+            placeholder="https://example.com/feed.xml"
+            autocomplete="off"
+          />
+        </details>
+      </div>
+      <div class="drawer-actions">
+        <span id="custom-topic-error" class="drawer-error"></span>
+        <button id="save-topic-btn" type="button" class="primary-btn small">
+          Add Topic
+        </button>
+      </div>
+    </section>
+
+    <form
+      id="ticker-form"
+      class="ticker-bar hidden"
+      aria-label="Stock ticker lookup"
+    >
+      <input
+        id="ticker-input"
+        type="text"
+        placeholder="Lookup ticker (e.g. NVDA, AAPL) + Enter"
+        autocomplete="off"
+      />
+      <button type="submit" class="ticker-submit">Check</button>
+    </form>
+
+    <details id="trace-panel" class="trace-panel hidden">
+      <summary id="trace-summary">Agent trace</summary>
+      <div id="trace-log" class="trace-log"></div>
+    </details>
 
     <div id="permission-banner" class="permission-banner hidden">
       <p>
-        Feed and API permissions are required to fetch headlines and generate AI
-        briefings.
+        Feed and API permissions are required to fetch headlines, HN pulse,
+        stock quotes, and AI briefings.
       </p>
-      <button id="grant-perm-btn" class="primary-btn">Grant Feed Access</button>
+      <button id="grant-perm-btn" type="button" class="primary-btn">
+        Grant Feed Access
+      </button>
     </div>
 
-    <main id="feed-container" class="feed-container">
-      <!-- Streaming briefings / news cards injected here -->
-    </main>
+    <main id="feed-container" class="feed-container"></main>
 
     <footer class="footer">
       <span id="status-text">Ready</span>
     </footer>
 
+    <script src="tools.js"></script>
+    <script src="agent.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

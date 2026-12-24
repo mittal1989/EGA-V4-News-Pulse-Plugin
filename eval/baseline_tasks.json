@@ -40,6 +40,7 @@
     "id": "ai_dup_01",
     "theme": "ai",
     "description": "Forced semantic duplicate: 3 outlets covering the exact same model release",
+    "forbidden_duplicate_groups": [["s0_i0", "s1_i0", "s2_i0"]],
     "candidates": [
       {
         "id": "s0_i0",
@@ -114,6 +115,7 @@
     "id": "tech_dup_01",
     "theme": "tech",
     "description": "Forced semantic duplicate: 3 outlets covering the same outage",
+    "forbidden_duplicate_groups": [["s0_i0", "s1_i0", "s2_i0"]],
     "candidates": [
       {
         "id": "s0_i0",
@@ -262,6 +264,7 @@
     "id": "finance_dup_01",
     "theme": "finance",
     "description": "Forced semantic duplicate: 3 outlets covering the same Fed rate decision",
+    "forbidden_duplicate_groups": [["s0_i0", "s1_i0", "s2_i0"]],
     "candidates": [
       {
         "id": "s0_i0",
@@ -292,6 +295,104 @@
         "source": "BBC Markets",
         "title": "European IPO pipeline shows signs of recovery for Q1 2027",
         "snippet": "Several industrial and fintech firms appointed banks for potential Amsterdam and London listings early next year."
+      }
+    ]
+  },
+  {
+    "id": "ai_multi_pool_01",
+    "theme": "ai",
+    "description": "Production-scale pool (3 items per source across 5 sources) with cross-source duplicate event",
+    "forbidden_duplicate_groups": [["s0_i0", "s1_i0", "s2_i0"]],
+    "candidates": [
+      {
+        "id": "s0_i0",
+        "source": "MIT Tech Review",
+        "title": "DeepMind introduces AlphaProof 2 for automated theorem verification",
+        "snippet": "Google DeepMind unveiled AlphaProof 2, combining formal Lean verification with search to solve competition-grade math proofs."
+      },
+      {
+        "id": "s0_i1",
+        "source": "MIT Tech Review",
+        "title": "Grid operators test AI load forecasting ahead of winter peaks",
+        "snippet": "Regional utilities reported 18 percent lower reserve forecasting error using transformer weather ensembles."
+      },
+      {
+        "id": "s0_i2",
+        "source": "MIT Tech Review",
+        "title": "Synthetic training data pitfalls in biomedical language models",
+        "snippet": "New study warns recursive synthetic fine-tuning degrades rare disease recall unless anchored to clinical trials."
+      },
+      {
+        "id": "s1_i0",
+        "source": "VentureBeat",
+        "title": "Google DeepMind launches AlphaProof 2 targeting formal math reasoning",
+        "snippet": "AlphaProof 2 pairs reinforcement learning with Lean theorem checking to verify multi-step mathematical proofs."
+      },
+      {
+        "id": "s1_i1",
+        "source": "VentureBeat",
+        "title": "Snowflake adds declarative governance policies for enterprise RAG",
+        "snippet": "Administrators can now enforce row-level access controls inside vector retrieval pipelines without custom middleware."
+      },
+      {
+        "id": "s1_i2",
+        "source": "VentureBeat",
+        "title": "Mistral opens European inference cluster powered by hydroelectricity",
+        "snippet": "The facility targets regulated European enterprises seeking low-carbon sovereign hosting for open-weight models."
+      },
+      {
+        "id": "s2_i0",
+        "source": "Ars Technica",
+        "title": "DeepMind's AlphaProof 2 solves IMO-level proofs using Lean",
+        "snippet": "Researchers showed the updated formal reasoning system verifies complex proofs faster and at lower compute cost."
+      },
+      {
+        "id": "s2_i1",
+        "source": "Ars Technica",
+        "title": "Linux kernel 6.19 adds standard telemetry hooks for NPU schedulers",
+        "snippet": "Hardware vendors will share a unified sysfs interface for reporting neural accelerator queue depth and thermal throttling."
+      },
+      {
+        "id": "s2_i2",
+        "source": "Ars Technica",
+        "title": "Researchers demonstrate prompt-injection defense using dual-LLM isolation",
+        "snippet": "Separating untrusted document parsing from tool-execution planning blocked 97 percent of indirect injection tests."
+      },
+      {
+        "id": "s3_i0",
+        "source": "ZDNet AI",
+        "title": "Enterprise adoption of small language models accelerates on edge PCs",
+        "snippet": "IT buyers cite predictable latency and fixed hardware budgets as key drivers for moving routine triage off cloud APIs."
+      },
+      {
+        "id": "s3_i1",
+        "source": "ZDNet AI",
+        "title": "PostgreSQL extension pgvector 0.9 cuts index build times in half",
+        "snippet": "Parallel HNSW graph construction reduces memory spikes for teams indexing tens of millions of embeddings."
+      },
+      {
+        "id": "s3_i2",
+        "source": "ZDNet AI",
+        "title": "NIST publishes updated evaluation guide for AI coding assistants",
+        "snippet": "The guidance recommends tracking vulnerability introduction rates alongside developer task completion speed."
+      },
+      {
+        "id": "s4_i0",
+        "source": "AI News",
+        "title": "EU robotics consortium standardizes safety stop APIs for warehouse bots",
+        "snippet": "Twelve industrial automation vendors agreed on a shared emergency-halt protocol for mixed human-robot floors."
+      },
+      {
+        "id": "s4_i1",
+        "source": "AI News",
+        "title": "Voice cloning fraud prompts banks to deploy acoustic watermarking checks",
+        "snippet": "Major retail banks are testing real-time call-center detectors aimed at spotting synthetic speech artifacts."
+      },
+      {
+        "id": "s4_i2",
+        "source": "AI News",
+        "title": "Open-source audio benchmark evaluates multilingual speech translation",
+        "snippet": "The dataset spans 42 languages under noisy street and conference-call acoustics to measure real-world fidelity."
       }
     ]
   }
